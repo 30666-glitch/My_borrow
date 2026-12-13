@@ -1,56 +1,75 @@
 
-
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบยืมอุปกรณ์กีฬา</title>
+  <title>ยืมอุปกรณ์กีฬา</title>
 
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --green-dark: #14532d;
+      --green-main: #15803d;
+      --green-hover: #166534;
+      --green-light: #edf7ed;
+      --green-pale: #f5faf3;
+      --orange-main: #ea580c;
+      --orange-hover: #c2410c;
+      --text-main: #183326;
+      --text-muted: #52665a;
+      --border-color: #d5e5d5;
+      --white: #ffffff;
+      --error-bg: #fff0f0;
+      --error-text: #a61b1b;
+      --success: #166534;
+      --shadow: 0 2px 10px #14532d12;
     }
 
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
+    * {
+      box-sizing: border-box;
     }
 
     body {
       margin: 0;
       padding: 20px;
       font-family: Arial, sans-serif;
-      background: #f3f6fb;
-      color: #243047;
+      background: var(--green-light);
+      color: var(--text-main);
     }
 
     .container {
-      width: 100%;
       max-width: 1100px;
-      min-width: 0;
       margin: auto;
     }
 
     header {
-      background: #ffffff;
-      padding: 22px;
+      background: var(--green-dark);
+      padding: 18px 22px;
       border-radius: 14px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px #0000000d;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo {
+      width: auto;
+      height: auto;
+      max-height: 64px;
+      max-width: 64px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     h1 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: 25px;
-      color: #2457a6;
-      overflow-wrap: anywhere;
+      color: var(--white);
     }
 
     .subtitle {
-      color: #718096;
+      color: #e2f3e5;
       font-size: 14px;
     }
 
@@ -66,22 +85,22 @@
     .count {
       font-size: 15px;
       font-weight: bold;
+      color: var(--green-dark);
     }
 
     button {
       border: none;
-      background: #2864c5;
-      color: white;
+      color: var(--white);
       padding: 11px 18px;
-      min-height: 44px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 14px;
-      touch-action: manipulation;
+      font-weight: bold;
+      min-height: 44px;
     }
 
     button:hover {
-      background: #194d9e;
+      filter: brightness(0.93);
     }
 
     button:disabled {
@@ -89,26 +108,32 @@
       cursor: wait;
     }
 
+    #saveBtn {
+      background: var(--green-main);
+    }
+
+    #refreshBtn {
+      background: var(--orange-main);
+    }
+
     /* ฟอร์มเพิ่มรายการยืม */
     .form-card {
-      background: white;
+      background: var(--white);
       border-radius: 12px;
       padding: 20px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 10px #0000000d;
-      width: 100%;
-      min-width: 0;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
     }
 
     .form-card h2 {
       margin: 0 0 16px;
-      color: #2457a6;
+      color: var(--green-dark);
       font-size: 19px;
     }
 
     .form-group {
       margin-bottom: 14px;
-      min-width: 0;
     }
 
     .form-group label {
@@ -116,42 +141,44 @@
       margin-bottom: 7px;
       font-size: 14px;
       font-weight: bold;
+      color: var(--text-main);
     }
 
     .form-group input {
       width: 100%;
-      min-width: 0;
-      min-height: 44px;
       padding: 12px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
+      color: var(--text-main);
+      background: var(--white);
     }
 
     .form-group input:focus {
-      border-color: #2864c5;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px #15803d20;
     }
 
     .field-error {
       display: block;
-      color: #b42318;
+      color: var(--error-text);
       font-size: 13px;
       margin-top: 5px;
     }
 
     .form-success {
       display: none;
-      color: #16803c;
+      color: var(--success);
       font-size: 14px;
       margin-top: 12px;
     }
 
     .error {
       display: none;
-      background: #fff0f0;
-      color: #b42318;
-      border: 1px solid #f5b7b1;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #efb5b5;
       border-radius: 10px;
       padding: 14px;
       margin-bottom: 15px;
@@ -160,18 +187,18 @@
     }
 
     .table-card {
-      background: white;
+      background: var(--white);
       border-radius: 12px;
       padding: 12px;
-      box-shadow: 0 2px 10px #0000000d;
+      box-shadow: var(--shadow);
       width: 100%;
-      min-width: 0;
+      border: 1px solid var(--border-color);
     }
 
     .table-wrapper {
       width: 100%;
-      min-width: 0;
-      overflow-x: hidden;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     table {
@@ -184,19 +211,20 @@
     th, td {
       padding: 13px 10px;
       text-align: left;
-      border-bottom: 1px solid #edf0f5;
+      border-bottom: 1px solid var(--border-color);
       overflow-wrap: anywhere;
       word-break: break-word;
+      color: var(--text-main);
     }
 
     th {
-      background: #edf3fc;
-      color: #2457a6;
+      background: var(--green-dark);
+      color: var(--white);
       font-weight: bold;
     }
 
     tr:hover td {
-      background: #f8faff;
+      background: var(--green-pale);
     }
 
     th:nth-child(1), td:nth-child(1) {
@@ -223,38 +251,33 @@
       display: inline-block;
       padding: 5px 9px;
       border-radius: 20px;
-      background: #e8f1ff;
-      color: #2457a6;
+      background: #dcfce7;
+      color: #14532d;
       font-size: 12px;
+      font-weight: bold;
     }
 
     .loading, .empty {
       text-align: center;
       padding: 30px;
-      color: #718096;
+      color: var(--text-muted);
     }
 
     .footer {
       text-align: center;
-      color: #8993a4;
+      color: var(--text-muted);
       font-size: 12px;
       margin-top: 18px;
     }
 
-    /* =================================
-       Responsive: หน้าจอไม่เกิน 700px
-       เปลี่ยนตารางเป็นการ์ด
-    ================================= */
-
     @media (max-width: 700px) {
-
       body {
         padding: 12px;
       }
 
       header {
-        padding: 17px;
-        margin-bottom: 15px;
+        padding: 16px;
+        gap: 12px;
       }
 
       h1 {
@@ -265,204 +288,42 @@
         font-size: 13px;
       }
 
-      .toolbar {
-        align-items: center;
-      }
-
-      .count {
-        font-size: 14px;
-      }
-
-      .form-card {
-        padding: 16px;
-      }
-
-      .form-card h2 {
-        font-size: 18px;
+      .header-logo {
+        max-width: 56px;
+        max-height: 56px;
       }
 
       .table-card {
-        padding: 10px;
+        padding: 6px;
       }
 
-      /* ซ่อนหัวตาราง */
       table {
-        display: block;
-        width: 100%;
-        font-size: 14px;
+        font-size: 12px;
       }
 
-      thead {
-        display: none;
-      }
-
-      tbody {
-        display: block;
-        width: 100%;
-      }
-
-      /* แต่ละแถวกลายเป็นการ์ด */
-      tbody tr {
-        display: block;
-        width: 100%;
-        margin-bottom: 12px;
-        padding: 10px 13px;
-        background: #ffffff;
-        border: 1px solid #e1e8f2;
-        border-radius: 12px;
-        box-shadow: 0 2px 7px #00000008;
-      }
-
-      tbody tr:last-child {
-        margin-bottom: 0;
-      }
-
-      tbody tr:hover td {
-        background: transparent;
-      }
-
-      /* ข้อมูลแต่ละรายการ */
-      tbody td {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        width: 100%;
-        padding: 11px 2px;
-        border-bottom: 1px solid #edf0f5;
-        text-align: right;
-        overflow-wrap: anywhere;
-        word-break: break-word;
-      }
-
-      tbody td:last-child {
-        border-bottom: none;
-      }
-
-      /* ชื่อหัวข้อด้านซ้าย */
-      tbody td:nth-child(1)::before {
-        content: "ID";
-      }
-
-      tbody td:nth-child(2)::before {
-        content: "อุปกรณ์";
-      }
-
-      tbody td:nth-child(3)::before {
-        content: "ผู้ยืม";
-      }
-
-      tbody td:nth-child(4)::before {
-        content: "สถานะ";
-      }
-
-      tbody td:nth-child(5)::before {
-        content: "วันที่สร้าง";
-      }
-
-      tbody td::before {
-        flex: 0 0 85px;
-        text-align: left;
-        font-weight: bold;
-        color: #2457a6;
-        font-size: 13px;
-      }
-
-      /* แสดงสถานะให้อ่านง่าย */
-      tbody td:nth-child(4) {
-        align-items: center;
-      }
-
-      /* แถวข้อความแจ้งเตือน / โหลดข้อมูล */
-      tbody td[colspan="5"] {
-        display: block;
-        width: 100%;
-        padding: 20px 10px;
-        text-align: center;
-        border: none;
-      }
-
-      tbody td[colspan="5"]::before {
-        content: none;
-      }
-
-      .loading, .empty {
-        font-size: 14px;
-      }
-
-      .footer {
-        padding-bottom: 8px;
+      th, td {
+        padding: 10px 5px;
       }
     }
 
-    /* =================================
-       หน้าจอแคบมาก เช่น Split View
-    ================================= */
-
-    @media (max-width: 400px) {
-
+    @media (max-width: 380px) {
       body {
         padding: 8px;
       }
 
       header {
-        padding: 14px;
-      }
-
-      .form-card {
         padding: 13px;
       }
 
-      .table-card {
-        padding: 7px;
+      h1 {
+        font-size: 19px;
       }
 
-      tbody tr {
-        padding: 8px 10px;
-      }
-
-      tbody td {
-        gap: 7px;
-        font-size: 13px;
-      }
-
-      tbody td::before {
-        flex-basis: 70px;
-        font-size: 12px;
-      }
-
-      button {
-        padding: 10px 13px;
+      .header-logo {
+        max-width: 48px;
+        max-height: 48px;
       }
     }
-
-    /* =================================
-       iPad แนวนอน / หน้าจอกว้าง
-    ================================= */
-
-    @media (min-width: 701px) and (max-width: 1100px) {
-
-      body {
-        padding: 16px;
-      }
-
-      .container {
-        max-width: 100%;
-      }
-
-      header {
-        padding: 19px;
-      }
-
-      .table-card {
-        padding: 10px;
-      }
-
-      th, td {
-        padding: 12px 8px;
-      }
-    }
-
   </style>
 </head>
 
@@ -471,9 +332,17 @@
   <div class="container">
 
     <header>
-      <h1>ระบบยืมอุปกรณ์กีฬา</h1>
-      <div class="subtitle">
-        รายการอุปกรณ์ทั้งหมดจากฐานข้อมูล Supabase
+      <img
+        class="header-logo"
+        src="https://raw.githubusercontent.com/30666-glitch/My_borrow/main/logo.png"
+        alt="โลโก้"
+        onerror="this.style.display='none'"
+      >
+      <div>
+        <h1>ยืมอุปกรณ์กีฬา</h1>
+        <div class="subtitle">
+          รายการอุปกรณ์ทั้งหมดจากฐานข้อมูล Supabase
+        </div>
       </div>
     </header>
 
@@ -481,7 +350,6 @@
       <div class="count" id="count">
         จำนวนรายการ: 0
       </div>
-
       <button id="refreshBtn" onclick="loadData()">
         ↻ รีเฟรชข้อมูล
       </button>
@@ -492,7 +360,6 @@
       <h2>เพิ่มรายการยืมอุปกรณ์</h2>
 
       <form id="borrowForm">
-
         <div class="form-group">
           <label for="itemInput">ชื่ออุปกรณ์ที่ยืม</label>
           <input
@@ -520,7 +387,6 @@
         <div class="form-success" id="saveSuccess">
           บันทึกข้อมูลสำเร็จ!
         </div>
-
       </form>
     </div>
 
@@ -531,7 +397,6 @@
 
     <div class="table-card">
       <div class="table-wrapper">
-
         <table>
           <thead>
             <tr>
@@ -542,7 +407,6 @@
               <th>วันที่สร้าง</th>
             </tr>
           </thead>
-
           <tbody id="borrowList">
             <tr>
               <td colspan="5" class="loading">
@@ -550,9 +414,7 @@
               </td>
             </tr>
           </tbody>
-
         </table>
-
       </div>
     </div>
 
@@ -594,7 +456,6 @@
 
         // ตรวจสอบข้อมูล
         let isValid = true;
-
         if (item === "") {
           itemError.textContent = "กรุณากรอกชื่ออุปกรณ์";
           isValid = false;
@@ -611,9 +472,7 @@
 
         saveBtn.disabled = true;
         saveBtn.textContent = "กำลังบันทึก...";
-
         try {
-
           const response = await fetch(
             `${SUPABASE_URL}/rest/v1/borrow`,
             {
@@ -625,7 +484,6 @@
                 "Content-Type": "application/json",
                 "Prefer": "return=minimal"
               },
-
               body: JSON.stringify({
                 item: item,
                 borrower: borrower,
@@ -657,9 +515,7 @@
           saveSuccess.style.display = "block";
 
         } catch (error) {
-
           console.error("Save Error:", error);
-
           const errorBox = document.getElementById("errorBox");
           const errorMessage = document.getElementById("errorMessage");
 
@@ -667,10 +523,8 @@
           errorMessage.textContent = error.message;
 
         } finally {
-
           saveBtn.disabled = false;
           saveBtn.textContent = "บันทึกข้อมูล";
-
         }
 
       });
@@ -678,7 +532,6 @@
 
     // ดึงข้อมูลจากตาราง borrow
     async function loadData() {
-
       const list = document.getElementById("borrowList");
       const count = document.getElementById("count");
       const errorBox = document.getElementById("errorBox");
@@ -699,7 +552,6 @@
       refreshBtn.textContent = "กำลังโหลด...";
 
       try {
-
         const response = await fetch(
           `${SUPABASE_URL}/rest/v1/borrow?select=id,item,borrower,status,created_at&order=created_at.desc`,
           {
@@ -729,7 +581,6 @@
           `จำนวนรายการ: ${data.length} รายการ`;
 
         if (data.length === 0) {
-
           list.innerHTML = `
             <tr>
               <td colspan="5" class="empty">
@@ -748,16 +599,13 @@
           const row = document.createElement("tr");
 
           function addCell(value) {
-
             const cell = document.createElement("td");
-
             cell.textContent =
               value === null || value === undefined
                 ? "-"
                 : String(value);
 
             row.appendChild(cell);
-
             return cell;
           }
 
@@ -770,7 +618,6 @@
 
           badge.className = "status";
           badge.textContent = item.status || "-";
-
           statusCell.appendChild(badge);
           row.appendChild(statusCell);
 
@@ -792,7 +639,6 @@
         errorMessage.textContent = error.message;
 
         count.textContent = "ไม่สามารถโหลดข้อมูลได้";
-
         list.innerHTML = `
           <tr>
             <td colspan="5" class="empty">
