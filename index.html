@@ -88,6 +88,90 @@
       font-size: 14px;
     }
 
+    /* แท็บ */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e4eaf3;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #718096;
+      border-radius: 8px 8px 0 0;
+      padding: 12px 22px;
+      margin-bottom: -2px;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: #edf3fc;
+      color: #2457a6;
+    }
+
+    .tab-btn.active {
+      color: #2457a6;
+      background: #edf3fc;
+      border-bottom: 3px solid #2864c5;
+      font-weight: bold;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ฟอร์มค้นหา */
+    .search-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 10px #0000000d;
+    }
+
+    .search-card h2 {
+      margin: 0 0 16px;
+      color: #2457a6;
+      font-size: 19px;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .search-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .search-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-group input:focus {
+      border-color: #2864c5;
+    }
+
+    .search-note {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 12px;
+    }
+
     .table-card {
       background: white;
       border-radius: 12px;
@@ -289,6 +373,10 @@
       th, td {
         padding: 10px 5px;
       }
+
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -304,14 +392,92 @@
       </div>
     </header>
 
-    <div class="toolbar">
-      <div class="count" id="count">
-        จำนวนรายการ: 0
+    <!-- เมนูแท็บ -->
+    <div class="tabs">
+      <button class="tab-btn active" id="listTab"
+        onclick="switchTab('list')">
+        รายการทั้งหมด
+      </button>
+
+      <button class="tab-btn" id="searchTab"
+        onclick="switchTab('search')">
+        ค้นหา
+      </button>
+    </div>
+
+    <!-- แท็บรายการทั้งหมด -->
+    <div class="tab-panel active" id="listPanel">
+
+      <div class="toolbar">
+        <div class="count" id="count">
+          จำนวนรายการ: 0
+        </div>
+
+        <button id="refreshBtn" onclick="loadData()">
+          ↻ รีเฟรชข้อมูล
+        </button>
       </div>
 
-      <button id="refreshBtn" onclick="loadData()">
-        ↻ รีเฟรชข้อมูล
-      </button>
+    </div>
+
+    <!-- แท็บค้นหา -->
+    <div class="tab-panel" id="searchPanel">
+
+      <div class="search-card">
+
+        <h2>ค้นหารายการยืมอุปกรณ์</h2>
+
+        <div class="search-grid">
+
+          <div class="search-group">
+            <label for="searchItem">ชื่ออุปกรณ์</label>
+            <input type="text" id="searchItem"
+              placeholder="ค้นหาชื่ออุปกรณ์">
+          </div>
+
+          <div class="search-group">
+            <label for="searchBorrower">ชื่อผู้ยืม</label>
+            <input type="text" id="searchBorrower"
+              placeholder="ค้นหาชื่อผู้ยืม">
+          </div>
+
+          <div class="search-group">
+            <label for="searchStatus">สถานะ</label>
+            <input type="text" id="searchStatus"
+              placeholder="ค้นหาสถานะ">
+          </div>
+
+          <div class="search-group">
+            <label for="searchDateFrom">ตั้งแต่วันที่</label>
+            <input type="date" id="searchDateFrom">
+          </div>
+
+          <div class="search-group">
+            <label for="searchDateTo">ถึงวันที่</label>
+            <input type="date" id="searchDateTo">
+          </div>
+
+        </div>
+
+        <div class="search-note">
+          เว้นช่องที่ไม่ต้องการค้นหาไว้ได้ ระบบจะข้ามเงื่อนไขนั้น
+          ค้นหาอัตโนมัติหลังหยุดพิมพ์ 0.3 วินาที
+        </div>
+
+        <div style="margin-top:15px">
+          <button type="button" onclick="clearSearch()">
+            ล้างการค้นหา
+          </button>
+        </div>
+
+      </div>
+
+      <div class="toolbar">
+        <div class="count" id="searchCount">
+          จำนวนที่พบ: 0 รายการ
+        </div>
+      </div>
+
     </div>
 
     <div class="error" id="errorBox">
@@ -319,8 +485,10 @@
       <div id="errorMessage"></div>
     </div>
 
+    <!-- ตารางใช้ร่วมกันทั้งสองแท็บ -->
     <div class="table-card">
       <div class="table-wrapper">
+
         <table>
           <thead>
             <tr>
@@ -340,7 +508,9 @@
               </td>
             </tr>
           </tbody>
+
         </table>
+
       </div>
     </div>
 
@@ -373,12 +543,14 @@
         <div class="form-group">
           <label for="editStatus">สถานะ</label>
           <select id="editStatus">
+            <option value="ยืมอยู่">ยืมอยู่</option>
             <option value="กำลังยืม">กำลังยืม</option>
             <option value="คืนแล้ว">คืนแล้ว</option>
           </select>
         </div>
 
         <div class="modal-buttons">
+
           <button type="submit" id="saveBtn">
             บันทึก
           </button>
@@ -387,6 +559,7 @@
             onclick="closeEditForm()">
             ยกเลิก
           </button>
+
         </div>
 
       </form>
@@ -401,6 +574,10 @@
 
     const SUPABASE_KEY =
       "sb_publishable_L1-6GdTit80Xt7BB2DDOGg_O_jNFn1-";
+
+    let currentTab = "list";
+    let searchTimer = null;
+    let requestNumber = 0;
 
     // แสดงข้อผิดพลาด
     function showError(message) {
@@ -441,14 +618,238 @@
       return response;
     }
 
-    // ดึงข้อมูลจากตาราง borrow
+    // เปลี่ยนแท็บ
+    function switchTab(tab) {
+
+      currentTab = tab;
+
+      document.getElementById("listTab")
+        .classList.toggle("active", tab === "list");
+
+      document.getElementById("searchTab")
+        .classList.toggle("active", tab === "search");
+
+      document.getElementById("listPanel")
+        .classList.toggle("active", tab === "list");
+
+      document.getElementById("searchPanel")
+        .classList.toggle("active", tab === "search");
+
+      if (tab === "search") {
+        searchData();
+      } else {
+        loadData();
+      }
+    }
+
+    // สร้าง URL สำหรับค้นหา
+    function buildSearchURL() {
+
+      const params = new URLSearchParams();
+
+      params.set(
+        "select",
+        "id,item,borrower,status,created_at"
+      );
+
+      params.set("order", "created_at.desc");
+
+      // ค้นหาข้อความด้วย ilike
+      const item = document.getElementById("searchItem").value.trim();
+      const borrower = document.getElementById("searchBorrower").value.trim();
+      const status = document.getElementById("searchStatus").value.trim();
+
+      // ช่องว่างจะไม่เพิ่มเงื่อนไข
+      if (item !== "") {
+        params.append("item", `ilike.*${item}*`);
+      }
+
+      if (borrower !== "") {
+        params.append("borrower", `ilike.*${borrower}*`);
+      }
+
+      if (status !== "") {
+        params.append("status", `ilike.*${status}*`);
+      }
+
+      // กรองวันที่เริ่มต้นด้วย created_at
+      const dateFrom =
+        document.getElementById("searchDateFrom").value;
+
+      if (dateFrom !== "") {
+
+        const startDate = new Date(
+          `${dateFrom}T00:00:00+07:00`
+        );
+
+        params.append(
+          "created_at",
+          `gte.${startDate.toISOString()}`
+        );
+      }
+
+      // กรองวันที่สิ้นสุดแบบรวมวันนั้นด้วย
+      const dateTo =
+        document.getElementById("searchDateTo").value;
+
+      if (dateTo !== "") {
+
+        const endDate = new Date(
+          `${dateTo}T00:00:00+07:00`
+        );
+
+        // เพิ่มหนึ่งวันเพื่อใช้ lt วันถัดไป
+        endDate.setUTCDate(endDate.getUTCDate() + 1);
+
+        params.append(
+          "created_at",
+          `lt.${endDate.toISOString()}`
+        );
+      }
+
+      return `${SUPABASE_URL}/rest/v1/borrow?${params.toString()}`;
+    }
+
+    // ค้นหาเมื่อหยุดพิมพ์ 0.3 วินาที
+    function scheduleSearch() {
+
+      clearTimeout(searchTimer);
+
+      searchTimer = setTimeout(() => {
+        searchData();
+      }, 300);
+    }
+
+    // ค้นหาข้อมูลจากฐานข้อมูล
+    async function searchData() {
+
+      const list = document.getElementById("borrowList");
+      const count = document.getElementById("searchCount");
+      const errorBox = document.getElementById("errorBox");
+
+      const dateFrom =
+        document.getElementById("searchDateFrom").value;
+
+      const dateTo =
+        document.getElementById("searchDateTo").value;
+
+      if (dateFrom && dateTo && dateFrom > dateTo) {
+        showError("วันที่เริ่มต้นต้องไม่มากกว่าวันที่สิ้นสุด");
+
+        count.textContent = "กรุณาตรวจสอบวันที่";
+        return;
+      }
+
+      const thisRequest = ++requestNumber;
+
+      errorBox.style.display = "none";
+
+      list.innerHTML = `
+        <tr>
+          <td colspan="6" class="loading">
+            กำลังค้นหาข้อมูล...
+          </td>
+        </tr>
+      `;
+
+      try {
+
+        const response = await fetch(
+          buildSearchURL(),
+          {
+            method: "GET",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": `Bearer ${SUPABASE_KEY}`,
+              "Accept": "application/json",
+              "Prefer": "count=exact",
+              "Range-Unit": "items",
+              "Range": "0-999"
+            }
+          }
+        );
+
+        if (!response.ok) {
+
+          const errorData = await response.json();
+
+          throw new Error(
+            errorData.message ||
+            errorData.details ||
+            `HTTP Error ${response.status}`
+          );
+        }
+
+        const data = await response.json();
+
+        // ป้องกันผลค้นหาเก่าทับผลค้นหาใหม่
+        if (thisRequest !== requestNumber) return;
+
+        const contentRange =
+          response.headers.get("Content-Range");
+
+        let total = data.length;
+
+        if (contentRange) {
+          const match = contentRange.match(/\/(\d+)$/);
+
+          if (match) {
+            total = Number(match[1]);
+          }
+        }
+
+        count.textContent =
+          `จำนวนที่พบ: ${total.toLocaleString("th-TH")} รายการ`;
+
+        if (data.length === 0) {
+
+          list.innerHTML = `
+            <tr>
+              <td colspan="6" class="empty">
+                ไม่พบข้อมูลที่ตรงกับการค้นหา
+              </td>
+            </tr>
+          `;
+
+          return;
+        }
+
+        renderTable(data);
+
+        if (total > data.length) {
+          count.textContent +=
+            ` (แสดง ${data.length} รายการแรก)`;
+        }
+
+      } catch (error) {
+
+        if (thisRequest !== requestNumber) return;
+
+        console.error("Search Error:", error);
+
+        showError(error.message);
+
+        count.textContent = "ค้นหาไม่สำเร็จ";
+
+        list.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty">
+              ไม่สามารถค้นหาข้อมูลได้
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    // ดึงข้อมูลทั้งหมด
     async function loadData() {
 
       const list = document.getElementById("borrowList");
       const count = document.getElementById("count");
       const errorBox = document.getElementById("errorBox");
-      const errorMessage = document.getElementById("errorMessage");
       const refreshBtn = document.getElementById("refreshBtn");
+
+      const thisRequest = ++requestNumber;
 
       errorBox.style.display = "none";
 
@@ -478,6 +879,7 @@
         );
 
         if (!response.ok) {
+
           const errorData = await response.json();
 
           throw new Error(
@@ -489,10 +891,13 @@
 
         const data = await response.json();
 
+        if (thisRequest !== requestNumber) return;
+
         count.textContent =
           `จำนวนรายการ: ${data.length} รายการ`;
 
         if (data.length === 0) {
+
           list.innerHTML = `
             <tr>
               <td colspan="6" class="empty">
@@ -500,97 +905,19 @@
               </td>
             </tr>
           `;
+
           return;
         }
 
-        list.innerHTML = "";
-
-        data.forEach(item => {
-
-          const row = document.createElement("tr");
-
-          function addCell(value) {
-            const cell = document.createElement("td");
-
-            cell.textContent =
-              value === null || value === undefined
-                ? "-"
-                : String(value);
-
-            row.appendChild(cell);
-            return cell;
-          }
-
-          addCell(item.id);
-          addCell(item.item);
-          addCell(item.borrower);
-
-          const statusCell = document.createElement("td");
-          const badge = document.createElement("span");
-
-          badge.className = "status";
-          badge.textContent = item.status || "-";
-
-          statusCell.appendChild(badge);
-          row.appendChild(statusCell);
-
-          addCell(
-            item.created_at
-              ? new Date(item.created_at).toLocaleString("th-TH")
-              : "-"
-          );
-
-          // ปุ่มจัดการ
-          const actionCell = document.createElement("td");
-          const buttons = document.createElement("div");
-
-          buttons.className = "action-buttons";
-
-          // ปุ่มแก้ไข
-          const editBtn = document.createElement("button");
-
-          editBtn.textContent = "แก้ไข";
-          editBtn.className = "edit-btn";
-
-          editBtn.onclick = () => openEditForm(item);
-
-          buttons.appendChild(editBtn);
-
-          // ปุ่มคืนแล้ว
-          const returnBtn = document.createElement("button");
-
-          returnBtn.textContent = "คืนแล้ว";
-          returnBtn.className = "return-btn";
-
-          returnBtn.disabled = item.status === "คืนแล้ว";
-
-          returnBtn.onclick = () => markReturned(item.id);
-
-          buttons.appendChild(returnBtn);
-
-          // ปุ่มลบ
-          const deleteBtn = document.createElement("button");
-
-          deleteBtn.textContent = "ลบ";
-          deleteBtn.className = "delete-btn";
-
-          deleteBtn.onclick = () => deleteItem(item.id);
-
-          buttons.appendChild(deleteBtn);
-
-          actionCell.appendChild(buttons);
-          row.appendChild(actionCell);
-
-          list.appendChild(row);
-
-        });
+        renderTable(data);
 
       } catch (error) {
 
+        if (thisRequest !== requestNumber) return;
+
         console.error("Supabase Error:", error);
 
-        errorBox.style.display = "block";
-        errorMessage.textContent = error.message;
+        showError(error.message);
 
         count.textContent = "ไม่สามารถโหลดข้อมูลได้";
 
@@ -610,6 +937,120 @@
       }
     }
 
+    // แสดงข้อมูลในตาราง
+    function renderTable(data) {
+
+      const list = document.getElementById("borrowList");
+
+      list.innerHTML = "";
+
+      data.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        function addCell(value) {
+
+          const cell = document.createElement("td");
+
+          cell.textContent =
+            value === null || value === undefined
+              ? "-"
+              : String(value);
+
+          row.appendChild(cell);
+
+          return cell;
+        }
+
+        addCell(item.id);
+        addCell(item.item);
+        addCell(item.borrower);
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+
+        badge.className = "status";
+        badge.textContent = item.status || "-";
+
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+
+        addCell(
+          item.created_at
+            ? new Date(item.created_at).toLocaleString("th-TH")
+            : "-"
+        );
+
+        // ปุ่มจัดการ
+        const actionCell = document.createElement("td");
+        const buttons = document.createElement("div");
+
+        buttons.className = "action-buttons";
+
+        // ปุ่มแก้ไข
+        const editBtn = document.createElement("button");
+
+        editBtn.textContent = "แก้ไข";
+        editBtn.className = "edit-btn";
+
+        editBtn.onclick = () => openEditForm(item);
+
+        buttons.appendChild(editBtn);
+
+        // ปุ่มคืนแล้ว
+        const returnBtn = document.createElement("button");
+
+        returnBtn.textContent = "คืนแล้ว";
+        returnBtn.className = "return-btn";
+
+        returnBtn.disabled = item.status === "คืนแล้ว";
+
+        returnBtn.onclick = () => markReturned(item.id);
+
+        buttons.appendChild(returnBtn);
+
+        // ปุ่มลบ
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.textContent = "ลบ";
+        deleteBtn.className = "delete-btn";
+
+        deleteBtn.onclick = () => deleteItem(item.id);
+
+        buttons.appendChild(deleteBtn);
+
+        actionCell.appendChild(buttons);
+        row.appendChild(actionCell);
+
+        list.appendChild(row);
+
+      });
+    }
+
+    // โหลดข้อมูลใหม่ตามแท็บปัจจุบัน
+    function reloadCurrentView() {
+
+      if (currentTab === "search") {
+        searchData();
+      } else {
+        loadData();
+      }
+    }
+
+    // ล้างช่องค้นหา
+    function clearSearch() {
+
+      document.getElementById("searchItem").value = "";
+      document.getElementById("searchBorrower").value = "";
+      document.getElementById("searchStatus").value = "";
+      document.getElementById("searchDateFrom").value = "";
+      document.getElementById("searchDateTo").value = "";
+
+      clearTimeout(searchTimer);
+
+      searchData();
+    }
+
     // เปิดฟอร์มแก้ไขพร้อมข้อมูลเดิม
     function openEditForm(item) {
 
@@ -622,7 +1063,7 @@
         item.borrower || "";
 
       document.getElementById("editStatus").value =
-        item.status || "กำลังยืม";
+        item.status || "ยืมอยู่";
 
       document.getElementById("editModal").style.display = "flex";
     }
@@ -671,7 +1112,7 @@
 
           closeEditForm();
 
-          await loadData();
+          reloadCurrentView();
 
         } catch (error) {
 
@@ -706,7 +1147,7 @@
 
         alert("เปลี่ยนสถานะเป็นคืนแล้วเรียบร้อย");
 
-        await loadData();
+        reloadCurrentView();
 
       } catch (error) {
 
@@ -731,7 +1172,7 @@
 
         alert("ลบรายการเรียบร้อยแล้ว");
 
-        await loadData();
+        reloadCurrentView();
 
       } catch (error) {
 
@@ -740,9 +1181,26 @@
       }
     }
 
+    // ตั้งค่าการค้นหาอัตโนมัติ
+    ["searchItem", "searchBorrower", "searchStatus",
+     "searchDateFrom", "searchDateTo"].forEach(id => {
+
+      document.getElementById(id).addEventListener(
+        "input",
+        scheduleSearch
+      );
+
+      document.getElementById(id).addEventListener(
+        "change",
+        scheduleSearch
+      );
+
+    });
+
     // โหลดข้อมูลเมื่อเปิดหน้าเว็บ
     loadData();
 
   </script>
+
 </body>
 </html>
